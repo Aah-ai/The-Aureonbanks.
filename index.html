@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The-AureonBanks - Sustainable Banking Platform</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #4CAF50;
+            box-shadow: 0 4px 15px rgba(76,175,80,0.4);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bank-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .bank-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .bank-card:hover {
+            transform: translateY(-5px);
+            border-color: #4CAF50;
+        }
+
+        .bank-logo {
+            width: 60px;
+            height: 60px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+
+        .eco-points {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .eco-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .eco-action {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .chatbot-header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .chatbot-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #4CAF50;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+            z-index: 1001;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .breakdown-table th, .breakdown-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .breakdown-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 200px;
+            }
+            
+            .chatbot {
+                width: 280px;
+                height: 350px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 The-AureonBanks</h1>
+            <p>Sustainable Banking for a Better Tomorrow</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('compare')">🏦 Bank Comparison</button>
+            <button class="tab-btn" onclick="showTab('loan')">💰 Loan Calculator</button>
+            <button class="tab-btn" onclick="showTab('savings')">💳 Open Savings Account</button>
+            <button class="tab-btn" onclick="showTab('eco')">🌿 EcoPoints Rewards</button>
+        </div>
+
+        <!-- Bank Comparison Tab -->
+        <div id="compare" class="tab-content active">
+            <h2>🏦 Compare Banks</h2>
+            <p>Compare our partner banks and find the best rates and eco-incentives for you.</p>
+            
+            <div class="bank-grid">
+                <div class="bank-card">
+                    <div class="bank-logo">EB</div>
+                    <h3>EcoBank UAE</h3>
+                    <p><strong>Savings Rate:</strong> 3.5% APY</p>
+                    <p><strong>Monthly Fee:</strong> AED 0</p>
+                    <p><strong>Eco Bonus:</strong> +0.5% for green spending</p>
+                    <button class="btn" onclick="selectBank('EcoBank UAE')">Choose This Bank</button>
+                </div>
+                
+                <div class="bank-card">
+                    <div class="bank-logo">GB</div>
+                    <h3>GreenFirst Bank</h3>
+                    <p><strong>Savings Rate:</strong> 3.2% APY</p>
+                    <p><strong>Monthly Fee:</strong> AED 15</p>
+                    <p><strong>Eco Bonus:</strong> Tree planted monthly</p>
+                    <button class="btn" onclick="selectBank('GreenFirst Bank')">Choose This Bank</button>
+                </div>
+                
+                <div class="bank-card">
+                    <div class="bank-logo">SB</div>
+                    <h3>Sustainable Bank</h3>
+                    <p><strong>Savings Rate:</strong> 3.8% APY</p>
+                    <p><strong>Monthly Fee:</strong> AED 25</p>
+                    <p><strong>Eco Bonus:</strong> Carbon offset included</p>
+                    <button class="btn" onclick="selectBank('Sustainable Bank')">Choose This Bank</button>
+                </div>
+                
+                <div class="bank-card">
+                    <div class="bank-logo">NB</div>
+                    <h3>Nature Bank</h3>
+                    <p><strong>Savings Rate:</strong> 3.0% APY</p>
+                    <p><strong>Monthly Fee:</strong> AED 10</p>
+                    <p><strong>Eco Bonus:</strong> Solar panel discounts</p>
+                    <button class="btn" onclick="selectBank('Nature Bank')">Choose This Bank</button>
+                </div>
+                
+                <div class="bank-card">
+                    <div class="bank-logo">CB</div>
+                    <h3>CleanEnergy Bank</h3>
+                    <p><strong>Savings Rate:</strong> 3.6% APY</p>
+                    <p><strong>Monthly Fee:</strong> AED 20</p>
+                    <p><strong>Eco Bonus:</strong> EV charging credits</p>
+                    <button class="btn" onclick="selectBank('CleanEnergy Bank')">Choose This Bank</button>
+                </div>
+                
+                <div class="bank-card">
+                    <div class="bank-logo">FB</div>
+                    <h3>Future Bank</h3>
+                    <p><strong>Savings Rate:</strong> 4.0% APY</p>
+                    <p><strong>Monthly Fee:</strong> AED 30</p>
+                    <p><strong>Eco Bonus:</strong> Renewable energy fund</p>
+                    <button class="btn" onclick="selectBank('Future Bank')">Choose This Bank</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Calculator Tab -->
+        <div id="loan" class="tab-content">
+            <h2>💰 Loan Calculator</h2>
+            <p>Calculate your monthly payments for AED, BTC, and ETH loans with detailed breakdowns.</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div>
+                    <div class="form-group">
+                        <label>Loan Amount</label>
+                        <input type="number" id="loanAmount" placeholder="Enter amount" value="100000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select id="currency">
+                            <option value="AED">AED (UAE Dirham)</option>
+                            <option value="BTC">BTC (Bitcoin)</option>
+                            <option value="ETH">ETH (Ethereum)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="interestRate" placeholder="Annual rate" value="5.5" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Loan Term (Years)</label>
+                        <input type="number" id="loanTerm" placeholder="Years" value="5">
+                    </div>
+                    
+                    <button class="btn" onclick="calculateLoan()">Calculate Loan</button>
+                </div>
+                
+                <div id="loanResults"></div>
+            </div>
+        </div>
+
+        <!-- Savings Account Tab -->
+        <div id="savings" class="tab-content">
+            <h2>💳 Open Your Savings Account</h2>
+            <p>Create your eco-friendly savings account with us. All data is saved locally for your privacy.</p>
+            
+            <form onsubmit="createAccount(event)" style="max-width: 600px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Emirates ID *</label>
+                    <input type="text" id="emiratesId" placeholder="784-XXXX-XXXXXXX-X" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="+971 XX XXX XXXX" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Monthly Income (AED) *</label>
+                    <input type="number" id="income" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Initial Deposit (AED) *</label>
+                    <input type="number" id="deposit" min="1000" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Preferred Bank</label>
+                    <select id="preferredBank">
+                        <option value="">Select a bank</option>
+                        <option value="EcoBank UAE">EcoBank UAE</option>
+                        <option value="GreenFirst Bank">GreenFirst Bank</option>
+                        <option value="Sustainable Bank">Sustainable Bank</option>
+                        <option value="Nature Bank">Nature Bank</option>
+                        <option value="CleanEnergy Bank">CleanEnergy Bank</option>
+                        <option value="Future Bank">Future Bank</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Create Account</button>
+            </form>
+            
+            <div id="accountResult"></div>
+        </div>
+
+        <!-- EcoPoints Tab -->
+        <div id="eco" class="tab-content">
+            <div class="eco-points">
+                <h2>🌿 Your EcoPoints Balance</h2>
+                <div style="font-size: 2.5rem; font-weight: bold;" id="ecoBalance">1,250 Points</div>
+                <p>Keep earning points for eco-friendly actions!</p>
+            </div>
+            
+            <h3>Earn EcoPoints</h3>
+            <div class="eco-actions">
+                <div class="eco-action">
+                    <h4>📱 Go Paperless</h4>
+                    <p>Switch to digital statements</p>
+                    <button class="btn" onclick="earnPoints(50, 'paperless')">Earn 50 Points</button>
+                </div>
+                
+                <div class="eco-action">
+                    <h4>🌱 Plant a Tree</h4>
+                    <p>Donate to tree planting</p>
+                    <button class="btn" onclick="earnPoints(100, 'tree')">Earn 100 Points</button>
+                </div>
+                
+                <div class="eco-action">
+                    <h4>⚡ Use Renewable Energy</h4>
+                    <p>Switch to green energy</p>
+                    <button class="btn" onclick="earnPoints(200, 'renewable')">Earn 200 Points</button>
+                </div>
+                
+                <div class="eco-action">
+                    <h4>🚗 Use Public Transport</h4>
+                    <p>Log eco-friendly travel</p>
+                    <button class="btn" onclick="earnPoints(25, 'transport')">Earn 25 Points</button>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Redeem Points</h3>
+            <div class="eco-actions">
+                <div class="eco-action">
+                    <h4>🎁 Digital Gift Card</h4>
+                    <p>500 points = AED 25 gift card</p>
+                    <button class="btn" onclick="redeemPoints(500, 'gift card')">Redeem</button>
+                </div>
+                
+                <div class="eco-action">
+                    <h4>🌍 Environmental Donation</h4>
+                    <p>300 points = AED 15 donation</p>
+                    <button class="btn" onclick="redeemPoints(300, 'donation')">Redeem</button>
+                </div>
+                
+                <div class="eco-action">
+                    <h4>🏆 Eco Champion Badge</h4>
+                    <p>1000 points = Special badge</p>
+                    <button class="btn" onclick="redeemPoints(1000, 'badge')">Redeem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chat-toggle" onclick="toggleChat()">🤖</button>
+    
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <span>🤖 EmBot - Your Eco Assistant</span>
+            <button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 18px; cursor: pointer;">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div style="background: #f0f0f0; padding: 10px; border-radius: 10px; margin-bottom: 10px;">
+                Hi! I'm EmBot, your eco-banking assistant. Ask me about our services, eco-rewards, or banking tips! 🌱
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything..." style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;" onkeypress="handleChatInput(event)">
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let ecoPoints = parseInt(localStorage.getItem('ecoPoints')) || 1250;
+        let userAccounts = JSON.parse(localStorage.getItem('userAccounts')) || [];
+        
+        // Update EcoPoints display
+        document.getElementById('ecoBalance').textContent = ecoPoints.toLocaleString() + ' Points';
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Bank selection
+        function selectBank(bankName) {
+            alert(`Great choice! You've selected ${bankName}. This selection has been saved for your account creation.`);
+            localStorage.setItem('selectedBank', bankName);
+            document.getElementById('preferredBank').value = bankName;
+        }
+
+        // Loan calculator
+        function calculateLoan() {
+            const amount = parseFloat(document.getElementById('loanAmount').value);
+            const currency = document.getElementById('currency').value;
+            const rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+            const term = parseFloat(document.getElementById('loanTerm').value) * 12;
+            
+            if (!amount || !rate || !term) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const monthlyPayment = (amount * rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+            const totalPayment = monthlyPayment * term;
+            const totalInterest = totalPayment - amount;
+            
+            let breakdown = '<table class="breakdown-table"><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>';
+            let balance = amount;
+            
+            for (let i = 1; i <= Math.min(12, term); i++) {
+                const interestPayment = balance * rate;
+                const principalPayment = monthlyPayment - interestPayment;
+                balance -= principalPayment;
+                
+                breakdown += `<tr>
+                    <td>${i}</td>
+                    <td>${currency} ${monthlyPayment.toFixed(2)}</td>
+                    <td>${currency} ${principalPayment.toFixed(2)}</td>
+                    <td>${currency} ${interestPayment.toFixed(2)}</td>
+                    <td>${currency} ${balance.toFixed(2)}</td>
+                </tr>`;
+            }
+            
+            if (term > 12) {
+                breakdown += '<tr><td colspan="5" style="text-align: center; font-style: italic;">... and ' + (term - 12) + ' more months</td></tr>';
+            }
+            
+            breakdown += '</table>';
+            
+            document.getElementById('loanResults').innerHTML = `
+                <div class="result-box">
+                    <h3>Loan Calculation Results</h3>
+                    <p><strong>Monthly Payment:</strong> ${currency} ${monthlyPayment.toFixed(2)}</p>
+                    <p><strong>Total Payment:</strong> ${currency} ${totalPayment.toFixed(2)}</p>
+                    <p><strong>Total Interest:</strong> ${currency} ${totalInterest.toFixed(2)}</p>
+                    <h4>Payment Breakdown (First 12 months):</h4>
+                    ${breakdown}
+                </div>
+            `;
+        }
+
+        // Account creation
+        function createAccount(event) {
+            event.preventDefault();
+            
+            const accountData = {
+                id: Date.now(),
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                emiratesId: document.getElementById('emiratesId').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                income: document.getElementById('income').value,
+                deposit: document.getElementById('deposit').value,
+                bank: document.getElementById('preferredBank').value,
+                createdAt: new Date().toLocaleDateString()
+            };
+            
+            userAccounts.push(accountData);
+            localStorage.setItem('userAccounts', JSON.stringify(userAccounts));
+            
+            // Award EcoPoints for account creation
+            earnPoints(500, 'account creation');
+            
+            document.getElementById('accountResult').innerHTML = `
+                <div class="result-box" style="margin-top: 20px;">
+                    <h3>🎉 Account Created Successfully!</h3>
+                    <p><strong>Account ID:</strong> ${accountData.id}</p>
+                    <p><strong>Name:</strong> ${accountData.firstName} ${accountData.lastName}</p>
+                    <p><strong>Bank:</strong> ${accountData.bank || 'To be selected'}</p>
+                    <p><strong>Initial Deposit:</strong> AED ${parseInt(accountData.deposit).toLocaleString()}</p>
+                    <p><strong>Bonus:</strong> You earned 500 EcoPoints for opening an account! 🌱</p>
+                </div>
+            `;
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // EcoPoints system
+        function earnPoints(points, action) {
+            ecoPoints += points;
+            localStorage.setItem('ecoPoints', ecoPoints);
+            document.getElementById('ecoBalance').textContent = ecoPoints.toLocaleString() + ' Points';
+            
+            alert(`🌱 Congratulations! You earned ${points} EcoPoints for ${action}!`);
+        }
+
+        function redeemPoints(cost, reward) {
+            if (ecoPoints >= cost) {
+                ecoPoints -= cost;
+                localStorage.setItem('ecoPoints', ecoPoints);
+                document.getElementById('ecoBalance').textContent = ecoPoints.toLocaleString() + ' Points';
+                alert(`🎉 Successfully redeemed ${cost} points for ${reward}!`);
+            } else {
+                alert(`❌ You need ${cost - ecoPoints} more points to redeem this reward.`);
+            }
+        }
+
+        // Chatbot functionality
+        function toggleChat() {
+            const chatbot = document.getElementById('chatbot');
+            chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleChatInput(event) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById('chatInput');
+                const message = input.value.trim();
+                if (message) {
+                    addChatMessage(message, 'user');
+                    input.value = '';
+                    setTimeout(() => respondToChat(message), 1000);
+                }
+            }
+        }
+
+        function addChatMessage(message, sender) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                background: ${sender === 'user' ? '#4CAF50' : '#f0f0f0'};
+                color: ${sender === 'user' ? 'white' : 'black'};
+                padding: 10px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+                margin-left: ${sender === 'user' ? '20px' : '0'};
+                margin-right: ${sender === 'user' ? '0' : '20px'};
+            `;
+            messageDiv.textContent = message;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function respondToChat(message) {
+            const lowerMessage = message.toLowerCase();
+            let response = '';
+            
+            if (lowerMessage.includes('eco') || lowerMessage.includes('points')) {
+                response = `You currently have ${ecoPoints} EcoPoints! You can earn more by going paperless, planting trees, or using renewable energy. 🌱`;
+            } else if (lowerMessage.includes('bank') || lowerMessage.includes('account')) {
+                response = 'We partner with 6 eco-friendly banks! Check out our Bank Comparison tab to see rates and eco-incentives. 🏦';
+            } else if (lowerMessage.includes('loan')) {
+                response = 'Our loan calculator supports AED, BTC, and ETH! You can see monthly payments and detailed breakdowns. 💰';
+            } else if (lowerMessage.includes('save') || lowerMessage.includes('saving')) {
+                response = 'You can open a savings account right here! We offer competitive rates and eco-rewards. Plus, all your data stays private. 💳';
+            } else if (lowerMessage.includes('help')) {
+                response = 'I can help you with banking, loans, EcoPoints, and account creation. What would you like to know? 🤖';
+            } else {
+                response = 'That\'s interesting! I specialize in eco-banking. Try asking about EcoPoints, loans, or opening an account! 🌱';
+            }
+            
+            addChatMessage(response, 'bot');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set selected bank if previously chosen
+            const selectedBank = localStorage.getItem('selectedBank');
+            if (selectedBank) {
+                document.getElementById('preferredBank').value = selectedBank;
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a3a842b456b47c',t:'MTc1OTczNzk2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
